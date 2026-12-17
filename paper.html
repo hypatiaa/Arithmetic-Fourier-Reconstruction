@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arithmetic Reconstruction of Masked Fourier Representations</title>
+<style>
+*{box-sizing:border-box}body{background:#eceeea;color:#182d34;margin:0;font:17px/1.48 Georgia,serif}section{max-width:800px;background:white;margin:22px auto;padding:6% 5%;padding:clamp(20px,5vw,55px)}header,footer,th,small{font:600 12px/1.5 Arial,sans-serif;letter-spacing:.07em;color:#146962}header,footer{display:flex;justify-content:space-between;border-bottom:1px solid #87afaa;padding-bottom:9px}footer{border:0;border-top:1px solid #87afaa;padding-top:8px;margin-top:24px}h1,h2,h3{line-height:1.12;font-weight:500;letter-spacing:-.025em}h1{font-size:clamp(33px,5vw,44px);margin:28px 0 16px}h2{font-size:30px}h3{font: bold 17px Arial;color:#146962}a{color:#07625f}aside,.eq{background:#edf5f1;border-left:3px solid #207c70;padding:12px 15px;margin:16px 0}.eq{font:17px/1.65 'Cambria Math',serif}table{border-collapse:collapse;font:14px/1.6 Arial;width:100%}td,th{text-align:right;padding:5px;border-bottom:1px solid #c5d7d4}td:first-child,th:first-child{text-align:left}figure{margin:18px 0;overflow:auto}li{margin:6px 0}code{font-size:.89em;overflow-wrap:anywhere}p{margin:12px 0}@page{size:A4;margin:0}@media print{body{background:white;font-size:11pt;line-height:1.4;print-color-adjust:exact}section{position:relative;width:210mm;height:297mm;max-width:none;margin:0;padding:17mm 19mm 20mm;break-after:page}section:last-child{break-after:auto}footer{position:absolute;bottom:11mm;left:19mm;right:19mm}h1{font-size:31pt}h2{font-size:22pt}h3{font-size:12pt}figure{overflow:visible;margin:10px 0}td,th{padding:3px}table{font-size:10pt}.eq{font-size:12pt}a{text-decoration:none}}
+</style>
+<section><header><span>FVLT &nbsp; / &nbsp; RESEARCH NOTE</span><span>17 DECEMBER 2026</span></header>
+<h1>Arithmetic Reconstruction of Masked Fourier Representations</h1>
+<small>EXACT RECOVERY FROM TWO FREQUENCY GRIDS &nbsp; · &nbsp; PREPRINT 1</small>
+<p><b>Abstract.</b> How much of a Fourier transform can we erase if we know how a signal changes under multiplication by 2 and 3? For every positive multiple N of 72 we exhibit a complex linear signal class of dimension N/3 on which the even frequencies together with the multiples of three determine the entire signal. A direct inverse reduces the calculation to independent systems of twelve unknowns. It requires no optimization or training. For N = 720,720 the construction restores 240,240 erased coefficients across sixteen exact conductors. We distinguish this uniqueness result from the observed convergence of an earlier iterative experiment and give a separate criterion for recovering only the answer to a question.</p>
+<h3>1 &nbsp; What information remains?</h3>
+<p>Write N = 12h with h a positive multiple of 6. Label samples 1 through N, storing sample N at index zero. Call j a core index when gcd(j,6) = 1. Give each core index an arbitrary complex value x(j). Where the indicated indices lie in range, require</p>
+<div class="eq">x(2j) = −x(j), &nbsp; x(3j) = −x(j), &nbsp; x(6j) = x(j).</div>
+<p>Set all remaining entries to zero. Equivalently, multiples of 4 or 9 vanish. Unique factorization gives disjoint groups, each with one free coordinate. Exactly two indices in every six are core indices. The Möbius function is an example, but the model never prescribes what happens at primes above three.</p>
+<p>Use X(k) = ∑ₙ x(n) exp(−2πikn/N), with 0 ≤ k &lt; N. A frequency has conductor N/gcd(k,N), the order of its character.</p>
+<aside><b>Theorem 1.</b> Within this class, any consistent values of X(k) on the union of the two grids 2 ∣ k and 3 ∣ k have exactly one completion. Any subset of the complementary frequencies can therefore be hidden.</aside>
+<p>For N = 720,720 = 2⁴·3²·5·7·11·13 the hidden conductors are 144d for d dividing 5·7·11·13. There are sixteen such divisors. Erasing only the top conductor removes φ(N) = 138,240 bins. Erasing all sixteen removes N/3 = 240,240.</p>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>01 / 04</span></footer></section>
+<section><header><span>FVLT &nbsp; / &nbsp; THEORY</span><span>EXPLICIT INVERSE</span></header>
+<h2>2 &nbsp; Twelve unknowns, twelve sums</h2>
+<p><i>Proof.</i> Invert the even grid as a transform of length 6h and the multiples of three as one of length 4h. Orthogonality of the roots of unity gives the periodic arrays</p>
+<div class="eq">P(n) = x(n) + x(n + 6h),<br>Q(n) = x(n) + x(n + 4h) + x(n + 8h).</div>
+<p>Indeed, substituting X(2k) into the first inverse leaves exactly the samples congruent to n modulo 6h. The second inverse selects congruence modulo 4h. Read indices cyclically. Fix one core j between 1 and h. Write yᵢ = x(j + ih) for 0 ≤ i &lt; 12. These are all core values because 6 divides h. Put uᵢ = j + ih. Read the following twelve quantities from the two arrays.</p>
+<div class="eq">Pᵢ = P(uᵢ) = yᵢ + yᵢ₊₆ &nbsp; (0 ≤ i &lt; 6)<br>
+Dᵢ = −P(2uᵢ) = yᵢ + yᵢ₊₃ &nbsp; (0 ≤ i &lt; 3)<br>
+Tᵢ = −P(3uᵢ) = yᵢ + yᵢ₊₂ &nbsp; (0 ≤ i &lt; 2)<br>
+Q₀ = Q(j) = y₀ + y₄ + y₈.</div>
+<p>The two minus signs come directly from the multiplication rules. For instance, 2uᵢ + 6h = 2uᵢ₊₃. To solve, observe that y₁ = T₁ − D₀ + y₀, y₄ = D₁ − y₁ and y₈ = P₂ − T₀ + y₀. Substitute into Q₀.</p>
+<div class="eq">y₀ = Q₀ − D₁ + T₁ − D₀ − P₂ + T₀<br>
+y₁ = T₁ − D₀ + y₀, &nbsp; y₂ = T₀ − y₀<br>
+yᵢ₊₃ = Dᵢ − yᵢ &nbsp; (0 ≤ i &lt; 3)<br>
+yᵢ₊₆ = Pᵢ − yᵢ &nbsp; (0 ≤ i &lt; 6).</div>
+<p>Each core occurs in exactly one block. Expanding the recovered cores gives every sample, hence its full transform. ∎</p>
+<p><b>Stability in the fold coordinates.</b> If each supplied fold entry has absolute error at most ε, the triangle inequality bounds errors in the first three values by 6ε, 8ε and 7ε. The next three cost at most 9ε and the final six at most 10ε. Expansion preserves that bound. For integer signals, ε &lt; 1/20 suffices for exact nearest-integer recovery in exact arithmetic. This bound concerns input perturbations, excluding arithmetic roundoff.</p>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>02 / 04</span></footer></section>
+<section><header><span>FVLT &nbsp; / &nbsp; EXPERIMENT</span><span>N = 720,720</span></header>
+<h2>3 &nbsp; The experiment that led to the inverse</h2>
+<p>We first hid only the top conductor, setting those bins to zero. On each pass we inverted the spectrum, multiplied each available member of a core group by its prescribed sign, averaged within the group, and rounded to the nearest of −1, 0, 1 with ties to even. We expanded the result using the arithmetic rules, transformed it, and restored the measured bins. Only the scoring step compared with ground truth.</p>
+<figure><table><tr><th>Incorrect samples by pass</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>Möbius</td><td>44,942</td><td>10,058</td><td>965</td><td>7</td><td>0</td></tr>
+<tr><td>Permuted cores</td><td>45,442</td><td>10,435</td><td>1,016</td><td>7</td><td>0</td></tr>
+<tr><td>Rounding alone</td><td>97,806</td><td>87,761</td><td>84,385</td><td>83,079</td><td>82,462</td></tr>
+<tr><td>Shuffled, rounding alone</td><td>98,934</td><td>88,311</td><td>85,143</td><td>84,055</td><td>83,596</td></tr></table></figure>
+<p>Permuting cores within groups of equal size preserves the sample histogram and the arithmetic relations. The last two controls round entries independently, respectively on the original and a randomly permuted signal. These are single seeded trials. The success of the first two does not imply convergence for every admissible signal.</p>
+<h3>Widening the mask</h3>
+<p>We next removed all indices coprime to six. The direct decoder read only the two retained frequency grids. We also supplied exact integer folds separately to check the inverse without floating-point transforms. A second test assigned independent pseudorandom integers from −7 to 7 to the core indices.</p>
+<figure><table><tr><th>Direct recovery</th><th>Möbius</th><th>Integer cores</th></tr>
+<tr><td>Exact fold sample errors</td><td>0</td><td>0</td></tr>
+<tr><td>Largest sample error before rounding</td><td>8.46 × 10⁻¹⁵</td><td>3.86 × 10⁻¹⁴</td></tr>
+<tr><td>Sample errors after rounding</td><td>0</td><td>0</td></tr>
+<tr><td>Erased bin mismatches after retransform</td><td>0 / 240,240</td><td>0 / 240,240</td></tr></table></figure>
+<p>Bitwise equality here compares the same FFT implementation on identical recovered integer arrays. The proof of uniqueness is algebraic. The code also tests all 24 core basis vectors at N = 72, the smallest case.</p>
+<aside><b>What the count means.</b> The inverse selects N/3 scalar fold measurements, matching the dimension of the class. Producing those folds used 2N/3 distinct Fourier bins. We have not proved that this frequency mask is maximal.</aside>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>03 / 04</span></footer></section>
+<section><header><span>FVLT &nbsp; / &nbsp; DISCUSSION</span><span>SCOPE AND SOURCES</span></header>
+<h2>4 &nbsp; Recovering an answer from memory</h2>
+<p>Let H be the histories consistent with retained evidence and let q be a total question. A value v is forced exactly when H is nonempty and q(h) = v for every h in H. Full reconstruction asks this question with q equal to the identity. For a linear observation A on a signal subspace V and a linear query q, every consistent observation determines q precisely when V ∩ ker A ⊆ ker q. Indeed, that intersection consists of all differences invisible to the observation.</p>
+<p>Two ferry schedules may share pier 4 and depart at different times. The pier is determined even if the route is unknown. A question about departure time needs another observation. A conflicting pair is sufficient to disprove uniqueness. Agreement in a partial search is insufficient to prove it. An unknown field must be represented by its possible completions or left unresolved.</p>
+<h3>What Lean checked</h3>
+<p><code>Mask.lean</code> proves a zero-kernel result for both folds when 6 divides h. <code>Spectrum.lean</code> proves that a difference expanded in the specified hidden modes vanishes under both folds and gives the two masks at N = 720,720. The expansion is a hypothesis. <code>Query.lean</code> checks finite enumeration with a completeness premise and the conflicting-pair obstruction. The DFT inversion step, explicit inverse, stability bound, and experiments are outside the kernel replay.</p>
+<h3>Related work and open questions</h3>
+<p>Tenneti and Vaidyanathan [1] describe period subspaces using primitive DFT columns. Candès, Romberg and Tao [2] study sparse recovery from incomplete Fourier data. Blumensath [3] treats stable sampling on unions of subspaces. Here the signal lies in one known subspace and the two sampling grids are deterministic. The specific calculation is the twelve-coordinate inverse for this multiplication law. We make no priority claim.</p>
+<p>Masked prediction motivated the experiment. I-JEPA [4] trains a predictor of hidden representations. Here both the transform and the inverse are fixed. Whether a learned memory system can identify adequate constraints remains open. A concrete mathematical question is which additional complete conductors can be erased without introducing a nonzero kernel.</p>
+<ol style="font-size:.88em;padding-left:20px">
+<li>Tenneti and Vaidyanathan. <a href="https://systems.caltech.edu/dsp/astemp/astemp1.pdf">Nested Periodic Matrices and Dictionaries</a>.</li>
+<li>Candès, Romberg and Tao. <a href="https://arxiv.org/abs/math/0409186">Robust Uncertainty Principles</a>.</li>
+<li>Blumensath. <a href="https://arxiv.org/abs/0911.3514">Sampling and reconstructing signals from a union of linear subspaces</a>.</li>
+<li>Assran et al. <a href="https://arxiv.org/abs/2301.08243">Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture</a>.</li></ol>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>04 / 04</span></footer></section></html>

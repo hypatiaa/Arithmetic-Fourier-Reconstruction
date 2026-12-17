@@ -1,0 +1,13 @@
+Lean 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+17 December 2026. Replay summary. Direct lean -o and leanchecker with prebuilt dependencies.
+407c0665169b6b8a09c4889b5cbf528b9d33631dbafe7a1f65fdba12aec82225  Mask.lean
+5f36cd880859165d9837a1ef5b1de72f36f6047886cac509fc1d13617c7839c0  Query.lean
+d9e6ced16c0e3a63e3afc6c08afb653a2bd85040184a6ec6a524d8699bffa29a  Spectrum.lean
+PASS Mask
+PASS Spectrum
+PASS Query
+FVLT.Mask.wider [propext, Classical.choice, Quot.sound]
+FVLT.Mask.experiment [propext, Classical.choice, Quot.sound]
+PartialObservation.enumerate [propext]
+PartialObservation.conflict []
