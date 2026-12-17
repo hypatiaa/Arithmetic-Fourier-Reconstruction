@@ -3,7 +3,7 @@ defaultTargets = ["ArithmeticRecovery"]
 
 [[lean_lib]]
 name = "ArithmeticRecovery"
-roots = ["Mask", "Spectrum", "Query"]
+roots = ["Mask", "Spectrum", "Query", "Stability"]
 
 [[require]]
 name = "mathlib"

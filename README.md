@@ -28,13 +28,20 @@ lake build
 lake env leanchecker Mask
 lake env leanchecker Spectrum
 lake env leanchecker Query
+lake env leanchecker Stability
 ```
 
 - [Mask](Mask.lean) proves injectivity of the two folds on the arithmetic signal class.
 - [Spectrum](Spectrum.lean) proves uniqueness given a hidden-mode expansion. The complex proofs use Classical.choice.
 - [Query](Query.lean) proves the complete-enumeration criterion and a two-witness refutation without Classical.choice.
 
-The recorded replay used the pinned Mathlib revision already compiled and the three source files compiled directly. The paper gives separate hand proofs for the explicit decoder and error bound. No convergence guarantee or maximal mask is claimed.
+- [Stability](Stability.lean) verifies the arithmetic fold identities, inverse, and sharp stability estimate. See [the replay receipt](replay.txt).
+
+## Sharp stability in preprint 2
+
+If each of the twelve selected fold coordinates changes by at most ε in complex modulus, every reconstructed sample changes by at most 10ε in exact arithmetic. Independent unit errors can attain 10 at index 10 (zero-based). This concerns the fold inputs, without a claim of sharpness for Fourier-bin noise. Integer recovery by rounding real parts is guaranteed for ε strictly below 1/20.
+
+The replay used the pinned, precompiled Mathlib revision. The complex stability results depend on propext, Classical.choice, and Quot.sound. The Fourier inversion step and floating-point implementation remain separate. No convergence guarantee or maximal mask is claimed.
 
 ## Scope
 
