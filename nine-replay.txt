@@ -1,0 +1,52 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+cd84623cfc9802ad1177a4056ade8491ad8abe476e220e260d1602b6b358d9fa  fresh6.txt
+cd84623cfc9802ad1177a4056ade8491ad8abe476e220e260d1602b6b358d9fa  reference.txt
+cd84623cfc9802ad1177a4056ade8491ad8abe476e220e260d1602b6b358d9fa  refined6.txt
+Fresh build and leanchecker. Native decisions in Nine and Instance trust compiled evaluation.
+741943f97445f22d663df8704787e2957623e39cfc3fd684fe3ad8c6bfce0700  Sixth.lean
+'Sixth.testH' does not depend on any axioms
+'Sixth.sixth_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixth.exact_data' does not depend on any axioms
+'Sixth.exact_readout' does not depend on any axioms
+'Sixth.coverage' depends on axioms: [propext, Quot.sound]
+'Sixth.blind' depends on axioms: [propext, Quot.sound]
+PASS Sixth
+75ec05c121523c4eec15f5d0e08f5c5acf74af3e7458ee99fe22d59003d947e4  SixthFourier.lean
+'Sixth.sixth_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixth.visibleZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixth.strict_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixth.new_conductor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixth.no_universal_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixth.strict_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixth.amplitude_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixth.refinement_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SixthFourier
+eb2951c785d1fbb48872ea1ac9b33898c5cda5b52faf31e888f2e94ee2b4824b  FoldReview.lean
+'FoldReview.fold_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldReview.interval_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldReview.signed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldReview.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FoldReview
+9d4e28df7e468b70edc792dae2af490163cd3b0df5d70e992968f67279b3a02c  Sweep.lean
+PASS Sweep
+e0202144ce351fa2377d1d838839f808d096f27c055e41a3abb64bb5bf74e394  Enclosure.lean
+'Sweep.unique_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Enclosure
+bf9ab6e0c64ee0edaddaef8fc08ecdbe34706567c2093b123a7feab5078565f7  Nine.lean
+'Sweep.trajectory' depends on axioms: [propext, Classical.choice, Quot.sound, trajectory._native.native_decide.ax_1_1]
+'Sweep.nine' depends on axioms: [propext, Classical.choice, Quot.sound, trajectory._native.native_decide.ax_1_1]
+PASS Nine
+625627074afb1074569a123045a119d12930bf0f87aab12db501a0b386d05741  Instance.lean
+'Sweep.file_signal' depends on axioms: [propext, Classical.choice, Quot.sound, file_check._native.native_decide.ax_1_1]
+'Sweep.nine_sweep_uniqueness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ file_check._native.native_decide.ax_1_1,
+ trajectory._native.native_decide.ax_1_1]
+'Sweep.singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ file_check._native.native_decide.ax_1_1,
+ trajectory._native.native_decide.ax_1_1]
+PASS Instance

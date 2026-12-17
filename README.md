@@ -6,6 +6,12 @@ For N divisible by 72, give each index j coprime to six an arbitrary complex val
 
 No. Pair and triple sums let us recover twelve unknowns at a time. At N = 720,720 this permits erasing 240,240 complex coefficients in sixteen conductor sectors. The paper also explains how a question can have a unique answer when the underlying history remains ambiguous.
 
+## Two reconstruction capacities
+
+[Paper §§9–10](https://hypatiaa.github.io/Arithmetic-Fourier-Reconstruction/paper.html#capacities) · [Nine-sweep guide](NINE.md) · [Singleton theorem](Instance.lean) · [Counterexample](Universal.lean) · [Lean replay](nine-replay.txt) · [Universal replay](universal-replay.txt)
+
+Erase the six largest conductors. On the same bounded real class, universal recovery fails, yet the supplied Möbius recording is uniquely determined. Nine synchronous sweeps resolve every core coordinate. The specific Lean theorem uses two compiled decisions. The separate [decoder](interval.py) works from exact fold data alone. The sieve identifying the recording as Möbius is external.
+
 ## Mixed grids at N = 720,720
 
 **180 ≤ maximum hidden sectors ≤ 203**, keeping the original sixteen conductors divisible by 144 hidden. The maximum is open. The 180-sector construction keeps 60 sectors and 318,620 bins. Minimizing sector count and minimizing coefficient count are different objectives.
@@ -58,6 +64,7 @@ lake env leanchecker SectorBudget
 lake env leanchecker MixedCapacity
 lake env leanchecker QuarterRank
 lake env leanchecker Sharp
+bash replay-nine.sh
 ```
 
 - [Mask](Mask.lean) proves injectivity of the two folds on the arithmetic signal class.

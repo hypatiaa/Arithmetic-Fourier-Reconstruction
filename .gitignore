@@ -2,3 +2,4 @@
 *.olean*
 __pycache__/
 lake-manifest.json
+sweep-decoded.txt

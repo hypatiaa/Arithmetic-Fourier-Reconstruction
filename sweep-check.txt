@@ -1,0 +1,10 @@
+unresolved by sweep [219715, 202471, 179654, 143767, 93479, 40411, 7141, 189, 0]
+PASS unique 240240 core coordinates cd84623cfc9802ad1177a4056ade8491ad8abe476e220e260d1602b6b358d9fa
+PASS reference cd84623cfc9802ad1177a4056ade8491ad8abe476e220e260d1602b6b358d9fa
+PASS fresh6 cd84623cfc9802ad1177a4056ade8491ad8abe476e220e260d1602b6b358d9fa
+PASS refined6 cd84623cfc9802ad1177a4056ade8491ad8abe476e220e260d1602b6b358d9fa
+sieve and witness match. support 69120 violations -/+  [30400, 30750]
+masked 345600 common hidden sectors [720720, 144144]
+witness FFT active gcds diagnostic [1 2 3 6]
+independent signed matrix sweeps [219715, 202471, 179654, 143767, 93479, 40411, 7141, 189, 0]
+PASS sparse bounds and sieve agree

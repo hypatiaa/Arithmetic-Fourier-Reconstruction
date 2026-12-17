@@ -7,6 +7,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;bo
 nav a:first-child{background:#146962;color:white}
 nav a:hover,nav a:focus-visible{text-decoration:underline}
 @media print{nav{display:none}}
+@media(max-width:560px){#nine table{font-size:clamp(9px,2.75vw,14px)}#nine td,#nine th{padding:3px 1px}#capacities table{font-size:12px}}
 </style>
 <section><header><span>FVLT &nbsp; / &nbsp; RESEARCH NOTE</span><span>17 DECEMBER 2026</span></header>
 <h1>Arithmetic Reconstruction of Masked Fourier Representations</h1>
@@ -14,8 +15,8 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 <nav aria-label="Paper resources">
 <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction">GitHub repository</a>
 <a href="paper.pdf">View PDF</a>
-</nav>
-<p><b>Abstract.</b> How much of a Fourier transform can we erase if we know how a signal changes under multiplication by 2 and 3? For every positive multiple N of 72 we exhibit a complex linear signal class of dimension N/3 on which the even frequencies together with the multiples of three determine the entire signal. A direct inverse reduces the calculation to independent systems of twelve unknowns. Its sharp maximum error amplification is 10 for independent errors in the selected fold coordinates. At N = 720,720 a second inverse recovers 440,440 missing coefficients across 144 conductors. This is optimal on the even grid. Mixed grids allow 180 erasures, with an upper bound of 203 when the original sixteen remain hidden. We distinguish this uniqueness result from the observed convergence of an earlier iterative experiment and give a separate criterion for recovering only the answer to a question.</p>
+<a href="#capacities">Two capacities</a><a href="#nine">Nine sweeps</a></nav>
+<p><b>Abstract.</b> How much of a Fourier transform can we erase if we know how a signal changes under multiplication by 2 and 3? For every positive multiple N of 72 we exhibit a complex linear signal class of dimension N/3 on which the even frequencies together with the multiples of three determine the entire signal. A direct inverse reduces the calculation to independent systems of twelve unknowns. Its sharp maximum error amplification is 10 for independent errors in the selected fold coordinates. At N = 720,720 a second inverse recovers 440,440 missing coefficients across 144 conductors. This is optimal on the even grid. Mixed grids allow 180 erasures, with an upper bound of 203 when the original sixteen remain hidden. A different mask defeats universal recovery while uniquely determining a bounded Möbius recording in nine sweeps.</p>
 <h3>1 &nbsp; What information remains?</h3>
 <p>Write N = 12h with h a positive multiple of 6. Label samples 1 through N, storing sample N at index zero. Call j a core index when gcd(j,6) = 1. Give each core index an arbitrary complex value x(j). Where the indicated indices lie in range, require</p>
 <div class="eq">x(2j) = −x(j), &nbsp; x(3j) = −x(j), &nbsp; x(6j) = x(j).</div>
@@ -23,7 +24,7 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 <p>Use X(k) = ∑ₙ x(n) exp(−2πikn/N), with 0 ≤ k &lt; N. A frequency has conductor N/gcd(k,N), the order of its character.</p>
 <aside><b>Theorem 1.</b> Within this class, any consistent values of X(k) on the union of the two grids 2 ∣ k and 3 ∣ k have exactly one completion. Any subset of the complementary frequencies can therefore be hidden.</aside>
 <p>For N = 720,720 = 2⁴·3²·5·7·11·13 the hidden conductors are 144d for d dividing 5·7·11·13. There are sixteen such divisors. Erasing only the top conductor removes φ(N) = 138,240 bins. Erasing all sixteen removes N/3 = 240,240.</p>
-<footer><span>ARITHMETIC RECONSTRUCTION</span><span>01 / 09</span></footer></section>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>01 / 11</span></footer></section>
 <section><header><span>FVLT &nbsp; / &nbsp; THEORY</span><span>EXPLICIT INVERSE</span></header>
 <h2>2 &nbsp; Twelve unknowns, twelve sums</h2>
 <p><i>Proof.</i> Invert the even grid as a transform of length 6h and the multiples of three as one of length 4h. Orthogonality of the roots of unity gives the periodic arrays</p>
@@ -42,7 +43,7 @@ yᵢ₊₆ = Pᵢ − yᵢ &nbsp; (0 ≤ i &lt; 6).</div>
 <p><b>Theorem 2 (sharp fold stability).</b> Perturb each of the twelve supplied sums by at most ε in complex modulus. The decoded samples change by at most 10ε. For integer samples, rounding the real parts is exact if ε &lt; 1/20.</p>
 <p><i>Proof.</i> Subtract the two decodings. The triangle inequality applied in formula order gives error bounds in units of ε of (6, 8, 7, 7, 9, 8, 7, 9, 8, 8, 10, 9). Expansion copies, negates, or zeros a value. The strict threshold gives error below ½.</p>
 <p>In order (P₀,…,P₅, D₀,D₁,D₂, T₀,T₁, Q₀), add ε times (0, 0, −1, 0, 1, 0, −1, −1, 0, 1, 1, 1). Then y₀, y₁, y₄, y₁₀ change by 6ε, 8ε, −9ε, 10ε respectively. Thus 10 is attained for independent fold errors. This claim excludes arithmetic roundoff and makes no sharpness claim for correlated FFT errors. ∎</p>
-<footer><span>ARITHMETIC RECONSTRUCTION</span><span>02 / 09</span></footer></section>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>02 / 11</span></footer></section>
 <section><header><span>FVLT &nbsp; / &nbsp; EXPERIMENT</span><span>N = 720,720</span></header>
 <h2>3 &nbsp; The experiment that led to the inverse</h2>
 <p>We first hid only the top conductor, setting those bins to zero. On each pass we inverted the spectrum, multiplied each available member of a core group by its prescribed sign, averaged within the group, and rounded to the nearest of −1, 0, 1 with ties to even. We expanded the result using the arithmetic rules, transformed it, and restored the measured bins. Only the scoring step compared with ground truth.</p>
@@ -61,7 +62,7 @@ yᵢ₊₆ = Pᵢ − yᵢ &nbsp; (0 ≤ i &lt; 6).</div>
 <tr><td>Erased bin mismatches after retransform</td><td>0 / 240,240</td><td>0 / 240,240</td></tr></table></figure>
 <p>Bitwise equality here compares the same FFT implementation on identical recovered integer arrays. The proof of uniqueness is algebraic. The code also tests all 24 core basis vectors at N = 72, the smallest case.</p>
 <aside><b>What the count means.</b> The inverse selects N/3 scalar fold measurements, matching the dimension of the class. Producing those folds used 2N/3 distinct Fourier bins. Sections 4 and 5 show how to erase another 128 whole conductors.</aside>
-<footer><span>ARITHMETIC RECONSTRUCTION</span><span>03 / 09</span></footer></section>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>03 / 11</span></footer></section>
 <section><header><span>FVLT &nbsp; / &nbsp; SECTOR ERASURES</span><span>THE EVEN GRID</span></header>
 <h2>4 &nbsp; How far can we go on the even grid?</h2>
 <p>Put M = N/2 = 360,360 and h = 60,060. We count whole conductors. Each includes every frequency with that exact character order.</p>
@@ -73,7 +74,7 @@ yᵢ₊₆ = Pᵢ − yᵢ &nbsp; (0 ≤ i &lt; 6).</div>
 <p>With the notation of §2, P(6j) = y₀ + y₁ and y₁ = T₁ − D₀ + y₀. Thus y₀ = (P(6j) − T₁ + D₀)/2. The remaining formulas of §2 now recover all samples without a triple sum. Theorem 2 concerns the earlier decoder.</p>
 <h3>Reproduction</h3>
 <p>The <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/sectors.py">even-grid decoder</a> uses 280,280 observed coefficients. Maximum sample errors were 6.04 × 10⁻¹⁵ or less on Möbius and 9.91 × 10⁻¹⁵ or less on seeded complex cores. These are numerical checks. The exact lower bound follows on the next page.</p>
-<footer><span>ARITHMETIC RECONSTRUCTION</span><span>04 / 09</span></footer></section>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>04 / 11</span></footer></section>
 <section><header><span>FVLT &nbsp; / &nbsp; SECTOR ERASURES</span><span>NECESSITY</span></header>
 <h2>5 &nbsp; What one more erasure costs</h2>
 <p>On the even grid, the conductor of 2k is q = M/gcd(k,M). Our selection is equivalent to requiring gcd(k,M) to divide h. Indeed, h = 2²·3·5·7·11·13 and M = 6h. The retained conductors are therefore M/d for d dividing h. Their count is 3·2⁵ = 96, while N has 5·3·2⁴ = 240 divisors.</p>
@@ -85,7 +86,7 @@ yᵢ₊₆ = Pᵢ − yᵢ &nbsp; (0 ≤ i &lt; 6).</div>
 <p>It is nonzero exactly when k ≡ d modulo h. Every such k has gcd(k,h) = d. Its conductor q determines this value because gcd(M/q,h) = gcd(k,h). Consequently a single even-grid sector can detect witnesses for at most one of the 96 divisors d. Any sufficient selection on that grid must cover them all. This proves Theorem 3, including the case of exchanging retained sectors. ∎</p>
 <aside><b>A binary collision.</b> Choose d = h. Every nonzero sample is 1. Among the retained bins, only 120,120 and 600,600 distinguish this signal from zero. Both belong to conductor 6. Erasing that sector makes the two signals indistinguishable.</aside>
 <p>For the selection in §4, each witness is visible in just one retained sector. The <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/sectors.json">complete list</a> records all 96 cases. Odd bins can detect these witnesses differently. The proof places no 144-sector ceiling on mixed grids.</p>
-<footer><span>ARITHMETIC RECONSTRUCTION</span><span>05 / 09</span></footer></section>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>05 / 11</span></footer></section>
 <section><header><span>FVLT &nbsp; / &nbsp; MIXED GRIDS</span><span>CONSTRUCTION</span></header>
 <h2>6 &nbsp; A single odd sector changes the tradeoff</h2>
 <p>Fix N = 720,720. Require all sixteen conductors divisible by 144 to remain hidden. Let H be the largest number of whole sectors we can erase while retaining uniqueness for every admissible complex signal.</p>
@@ -100,7 +101,7 @@ yᵢ₊₆ = Pᵢ − yᵢ &nbsp; (0 ≤ i &lt; 6).</div>
 <div class="eq">det((M BDE)<sub>selected rows</sub>) ≡ 3,581,769 &nbsp; (mod 4,324,321)</div>
 <p>Here M = N/2. The matrix is square of order 7,740 after row selection. Its entries lie in the cyclotomic ring with 2 inverted. A primitive Nth root maps to 2,515,964 in the prime field. A zero determinant would remain zero under this map. The nonzero residue proves invertibility over ℂ.</p>
 <p>See the <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/MIXED.md">derivation and conventions</a>, <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/verify_large.py">determinant verifier</a>, and <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/large-replay.txt">computational receipt</a>. The modular computation is separate from the Lean proofs. Invertibility alone gives no useful noise guarantee for this mask.</p>
-<footer><span>ARITHMETIC RECONSTRUCTION</span><span>06 / 09</span></footer></section>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>06 / 11</span></footer></section>
 <section><header><span>FVLT &nbsp; / &nbsp; MIXED GRIDS</span><span>NECESSITY</span></header>
 <h2>7 &nbsp; Two witnesses for every odd part</h2>
 <p>Write each conductor as q = abr, with a dividing 16, b dividing 9, and r dividing 5005. Each r requires a retained conductor with a ≤ 4 and another with a ≥ 8. This statement even holds without the original sixteen erasures.</p>
@@ -114,7 +115,7 @@ yᵢ₊₆ = Pᵢ − yᵢ &nbsp; (0 ≤ i &lt; 6).</div>
 <div class="eq">33 sectors supply at most 180,180 + 46,080 = 226,260 bins.</div>
 <p>The core has 240,240 free complex coordinates. A linear map into fewer coordinates cannot be injective. Thus we must keep at least 34 sectors, leaving at most 206 hidden. This argument counts bins generously, allowing potential dependencies among the rows.</p>
 <p><a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/FourierRank.lean">Recovery and full rank</a> · <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/SectorBudget.lean">Totient bounds</a> · <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/MixedCapacity.lean">206 theorem</a> · <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/mixed-rank-replay.txt">Kernel receipt</a></p>
-<footer><span>ARITHMETIC RECONSTRUCTION</span><span>07 / 09</span></footer></section>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>07 / 11</span></footer></section>
 <section><header><span>FVLT &nbsp; / &nbsp; MIXED GRIDS</span><span>ROW DEPENDENCIES</span></header>
 <h2>8 &nbsp; Four measurements, three independent rows</h2>
 <p>Counting all bins overstates the information available. Every signal vanishes at multiples of four. Set L = N/4 = 180,180. For each 0 ≤ k &lt; L, sum the four ordinary Fourier coefficients at intervals L.</p>
@@ -128,9 +129,38 @@ yᵢ₊₆ = Pᵢ − yᵢ &nbsp; (0 ≤ i &lt; 6).</div>
 <aside><b>Theorem 4.</b> With the original sixteen sectors hidden, every sufficient selection retains at least 37 sectors. At most 203 can be erased. The construction in §6 retains 60. Whether fewer suffice remains open.</aside>
 <p><b>Where to search next.</b> A separate <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/frontier.py">finite calculation</a> shows that any successful 37-sector mask must include conductors 180,180, 240,240, and 360,360. For each proposed omission, take the largest allowance in every class, then the five largest remaining allowances. Each <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/frontier.json">resulting total</a> falls below full rank. This test supplies necessary conditions only.</p>
 <p><a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/QuarterRank.lean">Quarter-shift relation and shortened rank</a> · <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/Sharp.lean">203 theorem</a> · <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/sharp-replay.txt">Kernel receipt</a> · <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/replay-mixed.sh">Replay script</a></p>
-<footer><span>ARITHMETIC RECONSTRUCTION</span><span>08 / 09</span></footer></section>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>08 / 11</span></footer></section>
+<section id="capacities"><header><span>FVLT &nbsp; / &nbsp; TWO CAPACITIES</span><span>THE SAME MASK</span></header>
+<h2>9 &nbsp; Can we recover every signal, or this one?</h2>
+<p>Imagine receiving a damaged recording. A guarantee that every possible recording can be restored is stronger than a guarantee that this particular recording has only one completion. We can separate the two questions while holding both the measurements and the allowed signals fixed.</p>
+<p>Let C be the signals of §1 with every free real coordinate in [−1,1]. Let A retain a specified set of Fourier coefficients. For x in C write F(x) = {y in C : Ay = Ax}. This set contains all the admissible explanations of the observations.</p>
+<table><tr><th>Capacity criterion</th><th>Required condition</th><th>Sixth mask</th></tr>
+<tr><td>Universal</td><td>F(x) = {x} for every x in C</td><td>Fails</td></tr>
+<tr><td>Signal-specific</td><td>F(μ) = {μ} for this recording</td><td>Holds</td></tr></table>
+<p>For a nested sequence of masks define each capacity as the largest number of initial erasures for which its condition holds. Here we order conductors from largest to smallest. The universal capacity is at most five. The capacity for the recorded μ is at least six. We do not determine either exact threshold.</p>
+<h3>How the sixth erasure breaks universal recovery</h3>
+<p>Erase 720,720, 360,360, 240,240, 180,180, 144,144, and 120,120. Together they remove 345,600 of 720,720 bins (47.95%). Visible k satisfy gcd(k,N) &gt; 6. This differs from the optimized masks of §§4–8. Only 720,720 and 144,144 overlap with the original sixteen required erasures.</p>
+<p>The <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/Sixth.lean">integer construction</a> gives a nonzero ternary signal z obeying the multiplication rules. All visible coefficients vanish. Yet the sum of its six translates at offset 5 is −6. A <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/SixthFourier.lean">Fourier argument</a> detects a nonzero coefficient of conductor 120,120. Thus K₅ ⊊ K₆ for the invisible subspaces. This leaves open whether K₅ was already nonzero on the arithmetic class.</p>
+<aside>Zero and z give identical visible measurements in the same bounded real class. Lean verifies <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/Universal.lean">this counterexample</a> with standard axioms. <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/universal-replay.txt">Replay</a>.</aside>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>09 / 11</span></footer></section>
+<section id="nine"><header><span>FVLT &nbsp; / &nbsp; SIGNAL-SPECIFIC RECOVERY</span><span>NINE SWEEPS</span></header>
+<h2>10 &nbsp; Why this recording has only one completion</h2>
+<aside><b>Theorem 5.</b> For the sixth mask, the only signal in C with the recorded Fourier measurements is the <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/reference.txt">supplied signal</a>. Equivalently, (μ + K₆) ∩ C = {μ}. An independent arithmetic sieve identifies the recording as μ on 1 through N, with N stored at zero.</aside>
+<p>For each d in {7, 8, 9, 10, 11, 12, 13, 15}, the sum of d translates spaced N/d apart is determined by the surviving coefficients. Its Fourier transform uses only multiples of d. Thus any competitor must give the same sums. <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/FoldReview.lean">Fold equality in Lean</a>.</p>
+<h3>Recovering with the measurements alone</h3>
+<p>Start every free coordinate in [−1,1]. Suppose a signed term in a fold has bounds [l,u], the total bounds are [m,M], and the measured sum is y. The other terms sum to a number in [m−l,M−u]. Intersect the term’s interval with</p>
+<div class="eq">[ y − M + u, &nbsp; y − m + l ].</div>
+<p>Reverse and negate the endpoints for negative slots. Apply all intersections simultaneously. The <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/interval.py">decoder</a> takes exact fold sums and no reference vector. A separate <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/audit_sweep.py">sparse implementation</a> reproduced the counts.</p>
+<table><tr><th>Sweep</th><th>Start</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>Unresolved</td><td>240,240</td><td>219,715</td><td>202,471</td><td>179,654</td><td>143,767</td></tr>
+<tr><th>Sweep</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+<tr><td>Unresolved</td><td>93,479</td><td>40,411</td><td>7,141</td><td>189</td><td>0</td></tr></table>
+<h3>Certifying uniqueness</h3>
+<p>Lean instead checks possible deviations from the supplied recording. At a bound, one direction is impossible. In a zero-sum row, if all other deviations are nonnegative, the remaining one is nonpositive. Propagate both signs. After nine sweeps every deviation is zero. The two methods agree here. No general convergence or noise bound follows.</p>
+<p><a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/Enclosure.lean">Soundness</a> uses standard Lean axioms. The <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/Instance.lean">singleton theorem</a> also trusts two compiled checks, one for the recording and one for the <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/Nine.lean">trace</a>. The sieve is external. <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/nine-replay.txt">Lean receipt</a> · <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/sweep-check.txt">Numerical checks</a> · <a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction/blob/main/NINE.md">Reproduction</a>.</p>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>10 / 11</span></footer></section>
 <section><header><span>FVLT &nbsp; / &nbsp; DISCUSSION</span><span>SCOPE AND SOURCES</span></header>
-<h2>9 &nbsp; Recovering an answer from memory</h2>
+<h2>11 &nbsp; Recovering an answer from memory</h2>
 <p>Let H be the histories consistent with retained evidence and let q be a total question. A value v is forced exactly when H is nonempty and q(h) = v for every h in H. Full reconstruction asks this question with q equal to the identity. For a linear observation A on a signal subspace V and a linear query q, every consistent observation determines q precisely when V ∩ ker A ⊆ ker q. Indeed, that intersection consists of all differences invisible to the observation.</p>
 <p>Two ferry schedules may share pier 4 and depart at different times. The pier is determined even if the route is unknown. A question about departure time needs another observation. A conflicting pair is sufficient to disprove uniqueness. Agreement in a partial search is insufficient to prove it. An unknown field must be represented by its possible completions or left unresolved.</p>
 <h3>What Lean checked</h3>
@@ -144,4 +174,4 @@ yᵢ₊₆ = Pᵢ − yᵢ &nbsp; (0 ≤ i &lt; 6).</div>
 <li>Candès, Romberg and Tao. <a href="https://arxiv.org/abs/math/0409186">Robust Uncertainty Principles</a>.</li>
 <li>Blumensath. <a href="https://arxiv.org/abs/0911.3514">Sampling and reconstructing signals from a union of linear subspaces</a>.</li>
 <li>Assran et al. <a href="https://arxiv.org/abs/2301.08243">Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture</a>.</li></ol>
-<footer><span>ARITHMETIC RECONSTRUCTION</span><span>09 / 09</span></footer></section></html>
+<footer><span>ARITHMETIC RECONSTRUCTION</span><span>11 / 11</span></footer></section></html>

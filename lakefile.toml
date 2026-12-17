@@ -3,7 +3,7 @@ defaultTargets = ["ArithmeticRecovery"]
 
 [[lean_lib]]
 name = "ArithmeticRecovery"
-roots = ["Mask", "Spectrum", "Query", "Stability", "EvenGrid", "SectorLimit", "Critical", "Capacity", "MixedLimit", "FourierRank", "SectorBudget", "MixedCapacity", "QuarterRank", "Sharp"]
+roots = ["Mask", "Spectrum", "Query", "Stability", "EvenGrid", "SectorLimit", "Critical", "Capacity", "MixedLimit", "FourierRank", "SectorBudget", "MixedCapacity", "QuarterRank", "Sharp", "Sixth", "SixthFourier", "FoldReview", "Sweep", "Enclosure", "Nine", "Instance", "Universal"]
 
 [[require]]
 name = "mathlib"
