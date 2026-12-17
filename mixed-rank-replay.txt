@@ -1,0 +1,38 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+407c0665169b6b8a09c4889b5cbf528b9d33631dbafe7a1f65fdba12aec82225  Mask.lean
+PASS Mask
+d9e6ced16c0e3a63e3afc6c08afb653a2bd85040184a6ec6a524d8699bffa29a  Spectrum.lean
+'FVLT.Mask.wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Mask.experiment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Spectrum
+4329b7b8627c800ea00afdbf70cfdb18fd68ee3e13feeef89d42cda2c4a5dd7a  EvenGrid.lean
+'FVLT.EvenGrid.unique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS EvenGrid
+ee09e726ae147aa90d0f6325e0db7de118e49a3d9afca886b83174ac468ea6fc  SectorLimit.lean
+'FVLT.GridFourier.recover144' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SectorLimit
+5f0786992bcdb4552a708598e82354eba50fdcf2af54ed122e2a9c00fc06ea4e  Critical.lean
+'FVLT.GridFourier.lose_any_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Critical
+531905c494101f92808afbaa8917b029bd7a548e8589c30cc3201b548cf5a296  Capacity.lean
+'FVLT.GridFourier.full_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.at_most_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.hidden_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.sufficient_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.even_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.full_to_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Capacity
+c1157237b4b72f335f46c2d93be1dad009e0c301df3b9f1f3194a9708b26b0b4  MixedLimit.lean
+'FVLT.GridFourier.Mixed.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.Mixed.at_most_208' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MixedLimit
+0e04f86214161abe1a03f314519e6f43e7a6bef63e9cf9ae3743820e1e2ccfea  FourierRank.lean
+'FVLT.GridFourier.Mixed.full_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.Mixed.necessary_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourierRank
+687fb9cd5fd628d83d480a82218a6f96e560b9b30cab521a0d75b28f2deab5d9  SectorBudget.lean
+PASS SectorBudget
+ec60f6ba7581a98466de875f6d1c1ae5040b90520bc478173febb677d1946f9e  MixedCapacity.lean
+'FVLT.GridFourier.Mixed.at_most_206' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MixedCapacity

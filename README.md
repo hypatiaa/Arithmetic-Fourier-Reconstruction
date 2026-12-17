@@ -6,9 +6,21 @@ For N divisible by 72, give each index j coprime to six an arbitrary complex val
 
 No. Pair and triple sums let us recover twelve unknowns at a time. At N = 720,720 this permits erasing 240,240 complex coefficients in sixteen conductor sectors. The paper also explains how a question can have a unique answer when the underlying history remains ambiguous.
 
+## Mixed grids at N = 720,720
+
+**180 ≤ maximum hidden sectors ≤ 203**, keeping the original sixteen conductors divisible by 144 hidden. The maximum is open. The 180-sector construction keeps 60 sectors and 318,620 bins. Minimizing sector count and minimizing coefficient count are different objectives.
+
+- [Construction and reproduction](MIXED.md) · [7,740-row certificate](extended.json) · [Exact modular check](large-replay.txt)
+- [32 compulsory classes](MixedLimit.lean) · [Full Fourier rank criterion](FourierRank.lean) · [Sector counts](SectorBudget.lean) · [206 bound](MixedCapacity.lean)
+- [Quarter-shift row reduction](QuarterRank.lean) · [203 bound](Sharp.lean) · [Replay through MixedCapacity](mixed-rank-replay.txt) · [Final two modules](sharp-replay.txt)
+
+At the 37-sector frontier, [a finite check](frontier.py) forces conductors 180,180, 240,240, and 360,360. [Totals](frontier.json) report upper bounds on rank, not achieved ranks.
+
+With the pinned Lean and Mathlib environment prepared, run `bash replay-mixed.sh` or pass a Lake project with that Mathlib revision as its argument. The two final modules were replayed separately against the same audited source chain. The Lean upper bound is independent of the software certificate supporting the lower bound. The complex proofs use propext, Classical.choice, and Quot.sound.
+
 ## The even-grid limit
 
-At N = 720,720 only 96 of 240 whole sectors are needed. We can erase **144 sectors (440,440 bins)**, including all sixteen above. This is optimal among selections using only even frequencies. The theorem concerns sector count, without a global bound on mixed grids.
+At N = 720,720 only 96 of 240 whole sectors are needed. We can erase **144 sectors (440,440 bins)**, including all sixteen above. This is optimal among selections using only even frequencies. The additional odd sector in the mixed construction is outside this restriction.
 
 [Proof guide](SECTOR_LIMIT.md) · [Lean theorem](Capacity.lean) · [Kernel receipt](sector-replay.txt) · [All 96 witnesses](sectors.json)
 
@@ -40,6 +52,12 @@ lake env leanchecker EvenGrid
 lake env leanchecker SectorLimit
 lake env leanchecker Critical
 lake env leanchecker Capacity
+lake env leanchecker MixedLimit
+lake env leanchecker FourierRank
+lake env leanchecker SectorBudget
+lake env leanchecker MixedCapacity
+lake env leanchecker QuarterRank
+lake env leanchecker Sharp
 ```
 
 - [Mask](Mask.lean) proves injectivity of the two folds on the arithmetic signal class.

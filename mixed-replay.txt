@@ -1,0 +1,4 @@
+PASS minor.json retained sectors 76 retained bins 281220 full NTT rows matched 980 root 2515964
+PASS transposed reversed determinant minor.json 3089989
+PASS larger.json retained sectors 72 retained bins 282404 full NTT rows matched 1716 root 2515964
+PASS transposed reversed determinant larger.json 1846933

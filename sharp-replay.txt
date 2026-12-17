@@ -1,0 +1,7 @@
+458514170264eae7985de66a885e3052706e3fa0945f6b9beb3cc895a28a0d68  QuarterRank.lean
+'FVLT.GridFourier.Mixed.short_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.Mixed.count_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QuarterRank
+13633a86de710a18ec668457f529d3bf3424daf42344efa865fd036c253c9d6d  Sharp.lean
+'FVLT.GridFourier.Mixed.at_most_203' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Sharp

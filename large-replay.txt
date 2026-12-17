@@ -1,0 +1,3 @@
+matrix ready 7740
+PASS reversed transpose extended.json order 7740 determinant 3581769
+PASS extended.json retained sectors 60 retained bins 318620 full NTT rows matched 7740 root 2515964
