@@ -1,0 +1,28 @@
+17 December 2026. Sector extension. Fresh directory, precompiled Mathlib.
+For each module M run lean -o M.olean M.lean then leanchecker M.
+PASS is emitted only when both exit successfully.
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+531905c494101f92808afbaa8917b029bd7a548e8589c30cc3201b548cf5a296  Capacity.lean
+5f0786992bcdb4552a708598e82354eba50fdcf2af54ed122e2a9c00fc06ea4e  Critical.lean
+4329b7b8627c800ea00afdbf70cfdb18fd68ee3e13feeef89d42cda2c4a5dd7a  EvenGrid.lean
+407c0665169b6b8a09c4889b5cbf528b9d33631dbafe7a1f65fdba12aec82225  Mask.lean
+ee09e726ae147aa90d0f6325e0db7de118e49a3d9afca886b83174ac468ea6fc  SectorLimit.lean
+d9e6ced16c0e3a63e3afc6c08afb653a2bd85040184a6ec6a524d8699bffa29a  Spectrum.lean
+PASS Mask
+'FVLT.Mask.wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Mask.experiment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Spectrum
+'FVLT.EvenGrid.unique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS EvenGrid
+'FVLT.GridFourier.recover144' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SectorLimit
+'FVLT.GridFourier.lose_any_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Critical
+'FVLT.GridFourier.full_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.at_most_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.hidden_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.sufficient_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.even_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GridFourier.full_to_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Capacity

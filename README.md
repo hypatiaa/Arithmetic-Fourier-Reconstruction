@@ -6,6 +6,12 @@ For N divisible by 72, give each index j coprime to six an arbitrary complex val
 
 No. Pair and triple sums let us recover twelve unknowns at a time. At N = 720,720 this permits erasing 240,240 complex coefficients in sixteen conductor sectors. The paper also explains how a question can have a unique answer when the underlying history remains ambiguous.
 
+## The even-grid limit
+
+At N = 720,720 only 96 of 240 whole sectors are needed. We can erase **144 sectors (440,440 bins)**, including all sixteen above. This is optimal among selections using only even frequencies. The theorem concerns sector count, without a global bound on mixed grids.
+
+[Proof guide](SECTOR_LIMIT.md) · [Lean theorem](Capacity.lean) · [Kernel receipt](sector-replay.txt) · [All 96 witnesses](sectors.json)
+
 ## Reproduce the experiments
 
 Use Python 3 with NumPy (tested with 2.4.3). No downloads of signals or model weights are needed.
@@ -13,6 +19,7 @@ Use Python 3 with NumPy (tested with 2.4.3). No downloads of signals or model we
 ```sh
 python -m pip install numpy==2.4.3
 python experiment.py
+python sectors.py
 ```
 
 Compare with [results.json](results.json). Floating-point errors may vary across platforms. The five-pass comparison uses the top conductor only. The explicit inverse in [decoder.py](decoder.py) uses the wider mask. The skill reported in JSON is one minus squared complex error divided by squared ground-truth norm on hidden bins at pass five.
@@ -29,6 +36,10 @@ lake env leanchecker Mask
 lake env leanchecker Spectrum
 lake env leanchecker Query
 lake env leanchecker Stability
+lake env leanchecker EvenGrid
+lake env leanchecker SectorLimit
+lake env leanchecker Critical
+lake env leanchecker Capacity
 ```
 
 - [Mask](Mask.lean) proves injectivity of the two folds on the arithmetic signal class.
@@ -41,7 +52,7 @@ lake env leanchecker Stability
 
 If each of the twelve selected fold coordinates changes by at most ε in complex modulus, every reconstructed sample changes by at most 10ε in exact arithmetic. Independent unit errors can attain 10 at index 10 (zero-based). This concerns the fold inputs, without a claim of sharpness for Fourier-bin noise. Integer recovery by rounding real parts is guaranteed for ε strictly below 1/20.
 
-The replay used the pinned, precompiled Mathlib revision. The complex stability results depend on propext, Classical.choice, and Quot.sound. The Fourier inversion step and floating-point implementation remain separate. No convergence guarantee or maximal mask is claimed.
+The replay used the pinned, precompiled Mathlib revision. The complex stability results depend on propext, Classical.choice, and Quot.sound. The sector extension also proves finite inversion. Floating-point code and iterative convergence are outside the proofs.
 
 ## Scope
 
