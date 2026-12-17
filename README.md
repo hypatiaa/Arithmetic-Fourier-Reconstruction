@@ -1,6 +1,6 @@
 # Arithmetic Reconstruction of Masked Fourier Representations
 
-[Read the four-page preprint](paper.pdf) · [Download the responsive HTML](paper.html) · [Numerical results](results.json) · [Kernel replay](replay.txt)
+**[Read the paper on GitHub Pages](https://hypatiaa.github.io/Arithmetic-Fourier-Reconstruction/paper.html)** · [PDF](https://hypatiaa.github.io/Arithmetic-Fourier-Reconstruction/paper.pdf) · [Numerical results](results.json) · [Kernel replay](replay.txt)
 
 For N divisible by 72, give each index j coprime to six an arbitrary complex value. Use its negative at 2j and 3j, its original value at 6j, and zero outside these groups. Keep only the even frequencies and multiples of three. Can two different signals agree on everything retained?
 
@@ -37,7 +37,7 @@ lake env leanchecker Stability
 
 - [Stability](Stability.lean) verifies the arithmetic fold identities, inverse, and sharp stability estimate. See [the replay receipt](replay.txt).
 
-## Sharp stability in preprint 2
+## Sharp stability
 
 If each of the twelve selected fold coordinates changes by at most ε in complex modulus, every reconstructed sample changes by at most 10ε in exact arithmetic. Independent unit errors can attain 10 at index 10 (zero-based). This concerns the fold inputs, without a claim of sharpness for Fourier-bin noise. Integer recovery by rounding real parts is guaranteed for ε strictly below 1/20.
 

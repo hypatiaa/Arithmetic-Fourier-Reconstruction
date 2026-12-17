@@ -1,4 +1,4 @@
-17 December 2026. Preprint 2. Fresh directory, pinned precompiled Mathlib.
+17 December 2026. Fresh directory, pinned precompiled Mathlib.
 For each module M run lean -o M.olean M.lean then leanchecker M.
 PASS is emitted only when both exit successfully.
 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
