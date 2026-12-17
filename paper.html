@@ -2,10 +2,19 @@
 <title>Arithmetic Reconstruction of Masked Fourier Representations</title>
 <style>
 *{box-sizing:border-box}body{background:#eceeea;color:#182d34;margin:0;font:17px/1.48 Georgia,serif}section{max-width:800px;background:white;margin:22px auto;padding:6% 5%;padding:clamp(20px,5vw,55px)}header,footer,th,small{font:600 12px/1.5 Arial,sans-serif;letter-spacing:.07em;color:#146962}header,footer{display:flex;justify-content:space-between;border-bottom:1px solid #87afaa;padding-bottom:9px}footer{border:0;border-top:1px solid #87afaa;padding-top:8px;margin-top:24px}h1,h2,h3{line-height:1.12;font-weight:500;letter-spacing:-.025em}h1{font-size:clamp(33px,5vw,44px);margin:28px 0 16px}h2{font-size:30px}h3{font: bold 17px Arial;color:#146962}a{color:#07625f}aside,.eq{background:#edf5f1;border-left:3px solid #207c70;padding:12px 15px;margin:16px 0}.eq{font:17px/1.65 'Cambria Math',serif}table{border-collapse:collapse;font:14px/1.6 Arial;width:100%}td,th{text-align:right;padding:5px;border-bottom:1px solid #c5d7d4}td:first-child,th:first-child{text-align:left}figure{margin:18px 0;overflow:auto}li{margin:6px 0}code{font-size:.89em;overflow-wrap:anywhere}p{margin:12px 0}@page{size:A4;margin:0}@media print{body{background:white;font-size:11pt;line-height:1.4;print-color-adjust:exact}section{position:relative;width:210mm;height:297mm;max-width:none;margin:0;padding:17mm 19mm 20mm;break-after:page}section:last-child{break-after:auto}section:nth-of-type(2) .eq{margin:11px 0;padding:9px 15px}footer{position:absolute;bottom:11mm;left:19mm;right:19mm}h1{font-size:31pt}h2{font-size:22pt}h3{font-size:12pt}figure{overflow:visible;margin:10px 0}td,th{padding:3px}table{font-size:10pt}.eq{font-size:12pt}a{text-decoration:none}}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font:600 14px/1.4 Arial,sans-serif}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid #146962;border-radius:6px;text-decoration:none}
+nav a:first-child{background:#146962;color:white}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+@media print{nav{display:none}}
 </style>
 <section><header><span>FVLT &nbsp; / &nbsp; RESEARCH NOTE</span><span>17 DECEMBER 2026</span></header>
 <h1>Arithmetic Reconstruction of Masked Fourier Representations</h1>
 <small>EXACT RECOVERY FROM TWO FREQUENCY GRIDS &nbsp; · &nbsp; PREPRINT 2</small>
+<nav aria-label="Paper resources">
+<a href="https://github.com/hypatiaa/Arithmetic-Fourier-Reconstruction">GitHub repository</a>
+<a href="paper.pdf">View PDF</a>
+</nav>
 <p><b>Abstract.</b> How much of a Fourier transform can we erase if we know how a signal changes under multiplication by 2 and 3? For every positive multiple N of 72 we exhibit a complex linear signal class of dimension N/3 on which the even frequencies together with the multiples of three determine the entire signal. A direct inverse reduces the calculation to independent systems of twelve unknowns. Its sharp maximum error amplification is 10 for independent errors in the selected fold coordinates. For N = 720,720 the construction restores 240,240 erased coefficients across sixteen exact conductors. We distinguish this uniqueness result from the observed convergence of an earlier iterative experiment and give a separate criterion for recovering only the answer to a question.</p>
 <h3>1 &nbsp; What information remains?</h3>
 <p>Write N = 12h with h a positive multiple of 6. Label samples 1 through N, storing sample N at index zero. Call j a core index when gcd(j,6) = 1. Give each core index an arbitrary complex value x(j). Where the indicated indices lie in range, require</p>
